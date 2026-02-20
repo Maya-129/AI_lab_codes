@@ -1,0 +1,74 @@
+import heapq
+N=3;
+row = [0, 0, -1, 1]
+col = [-1, 1, 0, 0]
+goal_state = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 0]
+]
+def is_valid(x, y):
+    return 0 <= x < 3 and 0 <= y < 3
+
+def is_goal(board):
+    return board == goal_state
+
+def manhattan_distance(current, goal):
+    pos = {goal[i][j]: (i, j) for i in range(N) for j in range(N)}
+    dist = 0
+    for i in range(N):
+        for j in range(N):
+            val = current[i][j]
+            if val != 0:
+                x, y = pos[val]
+                dist += abs (i - x) + abs (j - y)
+    return dist
+def find_blank(board):
+    for i in range(N):
+        for j in range(N):
+            if board[i][j] == 0:
+                return i, j
+def astar(start_board):
+    bx, by = find_blank(start_board)
+    pq = [ ]                     
+    visited = set ()
+
+    g = 0
+    h = manhattan_distance(start_board, goal_state)
+    f = g + h
+    heapq.heappush(pq, (f, g, start_board, bx, by))
+    visited.add(tuple (map (tuple, start_board)))
+
+    while pq:
+        f, g, board, bx, by = heapq.heappop(pq)
+
+        if is_goal(board):
+            print ("Goal Reached!")
+            print ("Solution found at depth:", g)
+            return
+
+        for i in range (4):
+            nx = bx + row[i]
+            ny = by + col[i]
+
+            if is_valid(nx, ny):
+                new_board = [r [:] for r in board]
+                # Swap blank with neighbor
+                new_board[bx][by], new_board[nx][ny] = new_board[nx][ny], new_board[bx][by]
+
+                t = tuple (map (tuple, new_board))
+                if t not in visited:
+                    visited.add(t)
+                    new_g = g + 1
+                    new_h = manhattan_distance(new_board, goal_state)
+                    new_f = new_g + new_h
+                    heapq.heappush(pq, (new_f, new_g, new_board, nx, ny))
+
+    print ("No solution found")
+start_board = [
+    [1, 2, 3],
+    [4, 6, 0],
+    [7, 5, 8]
+]
+
+astar(start_board)

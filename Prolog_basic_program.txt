@@ -1,0 +1,55 @@
+1.Family Relationships
+
+Prolog code:
+parent(john, mary).
+parent(mary, susan).
+parent(john, peter).
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.
+
+
+
+
+2.Arithmetic (Square)
+Prolog code:
+
+square(X, Y) :- Y is X * X.
+
+
+
+3.List Length
+Prolog code:
+
+list_length([], 0).
+list_length([_|Tail], N) :- 
+    list_length(Tail, N1),
+    N is N1 + 1.
+
+
+
+4. Factorial Program
+Prolog code:
+
+% Base case
+factorial(0, 1).
+% Recursive case
+factorial(N, F) :- 
+    N > 0,
+    N1 is N - 1,
+    factorial(N1, F1),
+    F is N * F1.
+
+
+
+
+4.Simple Knowledge Base Query (Representing facts about animals)
+Prolog code:
+
+% Facts
+animal(dog).
+animal(cat).
+animal(elephant).
+% Rule
+is_pet(X) :- animal(X), (X = dog; X = cat).
+
+
